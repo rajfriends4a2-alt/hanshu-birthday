@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Hanshu Sahasra</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(to bottom,#ffb6c1,#fff0f5);
+overflow:hidden;
+text-align:center;
+}
+
+#giftScreen{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.gift{
+font-size:120px;
+cursor:pointer;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-20px);}
+}
+
+#main{
+display:none;
+padding:20px;
+}
+
+h1{
+color:#ff1493;
+font-size:3em;
+}
+
+.teddy{
+font-size:80px;
+opacity:0;
+animation:show 1s forwards;
+}
+
+@keyframes show{
+from{opacity:0;transform:scale(0);}
+to{opacity:1;transform:scale(1);}
+}
+
+#photo{
+width:300px;
+height:400px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 0 20px pink;
+}
+
+.quote{
+font-size:24px;
+color:#8b008b;
+margin-top:20px;
+font-weight:bold;
+}
+
+.balloon{
+position:absolute;
+font-size:40px;
+animation:float 10s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="giftScreen">
+<h2>🎁 Special Gift for Hanshu Sahasra 🎁</h2>
+<div class="gift" onclick="openGift()">🎁</div>
+<p>Click the Gift Box</p>
+</div>
+
+<div id="main">
+
+<h1>🎂 Happy Birthday Hanshu Sahasra 🎂</h1>
+
+<div id="teddies"></div>
+
+<br>
+
+<img id="photo" src="photo1.jpg">
+
+<div class="quote" id="quote">
+Our Little Princess 👑
+</div>
+
+<h2 style="color:#ff1493">
+May your life be filled with joy, love and laughter 💖
+</h2>
+
+</div>
+
+<script>
+
+const photos=[
+"photo1.jpg",
+"photo2.jpg",
+"photo3.jpg",
+"photo4.jpg",
+"photo5.jpg",
+"photo6.jpg"
+];
+
+const quotes=[
+"👑 Our Little Princess",
+"🌸 Keep Smiling Keep Shining",
+"🧸 Cute as a Teddy Bear",
+"🎈 Full of Happiness and Love",
+"✨ May all your dreams come true",
+"💖 You make every day brighter"
+];
+
+function openGift(){
+
+document.getElementById("giftScreen").style.display="none";
+document.getElementById("main").style.display="block";
+
+showTeddies();
+startSlideshow();
+createBalloons();
+
+}
+
+function showTeddies(){
+
+const area=document.getElementById("teddies");
+
+const bears=["🧸","🧸","🧸","🧸","🧸"];
+
+bears.forEach((b,index)=>{
+setTimeout(()=>{
+let span=document.createElement("span");
+span.className="teddy";
+span.innerHTML=b;
+span.style.margin="10px";
+area.appendChild(span);
+},index*1000);
+});
+
+}
+
+function startSlideshow(){
+
+let i=0;
+
+setInterval(()=>{
+
+i=(i+1)%photos.length;
+
+document.getElementById("photo").src=photos[i];
+
+document.getElementById("quote").innerHTML=quotes[i];
+
+},3000);
+
+}
+
+function createBalloons(){
+
+setInterval(()=>{
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+b.innerHTML=["🎈","🎉","✨","🎊"][Math.floor(Math.random()*4)];
+
+b.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(b);
+
+setTimeout(()=>b.remove(),10000);
+
+},500);
+
+}
+
+</script>
+
+</body>
+</html>
